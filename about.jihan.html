@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jihanie | Open Me</title>
+    <link rel="stylesheet" href="setjihan.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ANIMASI BACKGROUND PINK DINAMIS --- */
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            /* Mesh Gradient Pink yang bergerak */
+            background: #ffe4f0;
+            background-image: 
+                radial-gradient(at 0% 0%, #ffc2d1 0px, transparent 50%),
+                radial-gradient(at 100% 0%, #ff9edb 0px, transparent 50%),
+                radial-gradient(at 100% 100%, #fbc2eb 0px, transparent 50%),
+                radial-gradient(at 0% 100%, #ff85dc 0px, transparent 50%),
+                radial-gradient(at 50% 50%, #f8bbd0 0px, transparent 50%);
+            background-size: 200% 200%;
+            animation: moveGradient 10s ease infinite;
+        }
+
+        @keyframes moveGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- FOTO & POLAROID --- */
+        .letter-photo.fly-to-center {
+            z-index: 9999 !important; 
+            pointer-events: auto !important;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 15px 15px 0px 15px; /* Padding bawah diatur di caption */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-radius: 2px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .polaroid img {
+            width: 250px; /* Atur ukuran foto */
+            height: auto;
+            display: block;
+        }
+
+        /* --- CAPTION: TULISAN DI TENGAH --- */
+        .caption {
+            width: 90%;
+            height: 57px; /* putih tetap 50px */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; 
+            position: relative;
+            z-index: 10000;
+            margin-top: 10px; 
+            padding-top: 3px;
+        }
+
+        .caption a {
+            text-decoration: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem; /* Ukuran lebih pas & berkelas */
+            font-weight: 600;
+            font-style: italic;
+            color: #5d4656; /* Warna dusty purple-pink yang elegan */
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 10001; 
+            pointer-events: auto; 
+            transition: all 0.3s ease;
+            top: -5px; /* Angka negatif untuk menaikkan teks secara manual */
+        }
+
+        .caption a:hover {
+            color: #ff4d8d;
+            transform: scale(1.05);
+            text-shadow: 0 2px 10px rgba(255, 77, 141, 0.2);
+        }
+
+        /* Tambahan aksen garis halus di bawah saat hover */
+        .caption a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 2px;
+            left: 0;
+            background-color: #ff4d8d;
+            transition: width 0.3s ease;
+        }
+
+        .caption a:hover::after {
+            width: 100%;
+        }
+
+        /* Matikan klik di background agar tidak mengganggu envelope */
+        .background-decor, .blob {
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-decor">
+        <div class="blob blob-1" style="position:absolute; width:300px; height:300px; background:rgba(255,255,255,0.3); filter:blur(50px); top:10%; left:10%; border-radius:50%;"></div>
+        <div class="blob blob-2" style="position:absolute; width:400px; height:400px; background:rgba(255,182,193,0.4); filter:blur(60px); bottom:10%; right:10%; border-radius:50%;"></div>
+    </div>
+
+    <div class="main-stage">
+        <div class="envelope-wrapper" id="envelope">
+            <div class="flap"></div>
+            <div class="heart-lock">❤️</div>
+            <div class="pocket"></div>
+            
+            <div class="letter-photo" id="jihanPhoto">
+                <div class="polaroid">
+                    <img src="jihantwo.jpg" alt="Jihan Nurzahara">
+                    <div class="caption">
+                        <a href="main.jihan.html">Jihan Nurzahara</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.onload = () => {
+            const envelope = document.getElementById('envelope');
+            const photo = document.getElementById('jihanPhoto');
+
+            // Buka amplop setelah 1 detik
+            setTimeout(() => {
+                envelope.classList.add('open');
+            }, 1000);
+
+            // Foto terbang ke tengah setelah 1.8 detik
+            setTimeout(() => {
+                photo.classList.add('fly-to-center');
+            }, 1800);
+        };
+    </script>
+</body>
+</html>

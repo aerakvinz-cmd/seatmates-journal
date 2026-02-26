@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Pink Journal</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(to top, #ff15a1, #fcd6f0, #fcd6f0);
+            background-size: 100% 400%;
+            animation: pinkFlow 12s ease-in-out infinite;
+            font-family: 'Poppins', sans-serif;
+            padding: 60px 20px;
+            overflow-x: hidden;
+        }
+
+        @keyframes pinkFlow {
+            0% { background-position: 50% 100%; }
+            50% { background-position: 50% 0%; }
+            100% { background-position: 50% 100%; }
+        }
+
+        /* Glitter Effect */
+        .glitter-overlay, .glitter-overlay-2 {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glitter-overlay {
+            background-image: radial-gradient(3px 2px at 20px 30px, #ffffff, transparent),
+                              radial-gradient(3px 2px at 60px 80px, #ffffff, transparent);
+            background-size: 200px 200px;
+            animation: glitter 4s linear infinite;
+            opacity: .5;
+        }
+
+        @keyframes glitter {
+            from { background-position: 0 0; }
+            to { background-position: 0 300px; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header yang lebih kontras */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 4rem); /* Ukuran dinamis */
+            letter-spacing: 8px;
+            color: #d12d69; /* Warna lebih gelap agar terbaca */
+            text-shadow: 4px 4px 0px #ffffff;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            margin-top: 15px;
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            color: #555;
+            font-weight: 600;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.4);
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 50px;
+        }
+
+        /* Gallery Masonry Style (Fleksibel) */
+        .gallery {
+            column-count: 3; /* Tampilan desktop 3 kolom */
+            column-gap: 25px;
+        }
+
+        /* Card Setup */
+        .photo-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            margin-bottom: 25px; /* Jarak antar kartu di bawah */
+            break-inside: avoid; /* Mencegah kartu terpotong antar kolom */
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(235, 109, 152, 0.15);
+            transition: .3s ease-in-out;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .photo-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 35px rgba(235, 109, 152, 0.3);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: auto; /* Rasio asli foto terjaga */
+            display: block;
+        }
+
+        .caption {
+            padding: 15px 20px;
+        }
+
+        .caption-text {
+            font-size: 0.95rem;
+            color: #444;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        /* Responsive Grid */
+        @media (max-width: 992px) {
+            .gallery { column-count: 2; }
+        }
+
+        @media (max-width: 600px) {
+            .gallery { column-count: 1; }
+            .title { letter-spacing: 4px; }
+            .header { margin-bottom: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="glitter-overlay"></div>
+<div class="glitter-overlay-2"></div>
+
+<div class="container">
+
+    <div class="header">
+        <h1 class="title">PHOTO GALLERY</h1>
+        <p class="subtitle">little stories we keep</p>
+    </div>
+
+    <div class="gallery">
+
+        <div class="photo-card">
+            <img src="foto1.jpg" alt="Potret">
+            <div class="caption">
+                <div class="caption-text">energy check after senam indonesia sehat.</div>
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <img src="foto5.jpg" alt="Landscape">
+            <div class="caption">
+                <div class="caption-text">Kartini Days.</div>
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <img src="foto6.jpg" alt="Landscape">
+            <div class="caption">
+                <div class="caption-text">memories of Hari Kartini.</div>
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <img src="foto2.jpg" alt="Potret">
+            <div class="caption">
+                <div class="caption-text">feel the rhythm.</div>
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <img src="foto3.jpg" alt="Potret">
+            <div class="caption">
+                <div class="caption-text">paying attention with the good view.</div>
+            </div>
+        </div>
+                <div class="photo-card">
+            <img src="foto7.jpg" alt="Potret">
+            <div class="caption">
+                <div class="caption-text">just three silhouettes under the night sky.</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

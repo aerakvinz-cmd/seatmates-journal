@@ -1,0 +1,426 @@
+*,
+html {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #d6d8ff;
+}
+
+.navbar-one {
+    background-color: #D1EDF0;
+    width: 100%;
+    height: 100px;
+}
+
+.ul-navbar-one {
+    display: flex;
+    height: 100px;
+    justify-content: center;
+    align-items: center;
+}
+
+.li-navbar-one {
+    list-style-type: none;
+    padding: 10px;
+    margin: 20px;
+    font-size: 40px;
+    color: rgb(222, 246, 246);
+}
+
+.li-navbar-one a:hover {
+    color: rgb(209, 184, 232); /* warna berubah pas disentuh */
+}
+
+.take-time {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    padding: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 4px;
+}
+
+.no-rush {
+    background-color: #D6D8FF;
+    font-style: italic;
+    padding: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 790; /*agak bold*/
+    font-size: 20px; 
+}
+
+.two-options {
+    background-color: #ffffff;
+    padding: 1px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/*NAVIGATOR END*/ 
+
+.content-one {
+    background-color: #CFFCF6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 17%;
+}
+
+/*
+Padding: jarak isi ke tepi kotak
+Margin: jarak kotak ke kotak lain
+*/
+
+.img-con-one {
+    margin: 0;
+    padding: 0;
+    width: 300px;
+    height: 300px;
+}
+
+.img-con-two {
+    margin: 0;
+    padding: 0;
+    width: 300px;
+    height: 300px;
+}
+
+.card {
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.link-jihan {
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    margin: 25px;
+    padding: 8px;
+    background-color: rgb(209, 184, 232);
+    width:50%;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.link-inka {
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    margin: 25px;
+    padding: 8px;
+    background-color: rgb(209, 184, 232);
+    width: 50%;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+/* efek hover Jihan & gwe */
+.link-jihan:hover, .link-inka:hover {
+    transform: translateY(-5px);  /* naik sedikit */
+    background-color: rgb(255, 192, 236); /* background berubah */
+    color: rgb(0, 0, 0);  /* teks berubah warna */
+    cursor: pointer;
+    transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.img-con-one, .img-con-two {
+    width: 300px;
+    height: 300px;
+
+    /* efek transisi smooth */
+    transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+}
+
+.img-con-one:hover, .img-con-two:hover {
+    transform: scale(1.05); /* sedikit membesar */
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15); /* bayangan lembut */
+    cursor: pointer;
+}
+
+.content-one {
+    background-color: #CFFCF6; /* background mint lembut */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 17%;
+    
+    /* tambahan subtle pattern / gradient */
+    background-image: radial-gradient(circle, rgba(255,255,255,0.2) 1px, transparent 1px);
+    background-size: 50px 50px; /* jarak pattern */
+    background: linear-gradient(to bottom, #CFFCF6, #edf5f3);
+    position: relative; /*floating circle posisi */
+}
+
+.card {
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    /* efek halus supaya card lebih hidup */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* naik dikit saat hover */
+}
+
+.floating-circle {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: rgba(255,200,200,0.3);
+    animation: float 6s ease-in-out infinite;
+    top: 20%;
+    left: 5%;
+}
+
+/* Animasi slide-down halus tanpa ubah warna */
+@keyframes slideDownSmooth {
+    0% {
+        opacity: 0;
+        transform: translateY(-40px) scale(0.95); /* mulai sedikit di atas & kecil */
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1); /* posisi normal */
+    }
+}
+
+/* dua elemen bersamaan */
+.two-options,
+.no-rush {
+    animation: slideDownSmooth 1.5s ease-out forwards; /* pelan & smooth */
+    /* tidak ada delay, warna tetap */
+}
+
+/*folder punya jihan anzayyyyy*/
+
+/* Reset & Base Style */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #fdfcfb 0%, #e2d1f9 100%);
+    height: 100vh;
+    overflow: hidden;
+    color: #444;
+}
+
+/* Background Decor & Blobs */
+.background-decor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.6;
+    animation: floatMove 8s infinite alternate ease-in-out;
+}
+
+.blob-1 { width: 400px; height: 400px; background: #ffdee9; top: -10%; left: -5%; }
+.blob-2 { width: 500px; height: 500px; background: #e0fcf8; bottom: -10%; right: -5%; animation-delay: -2s; }
+.blob-3 { width: 300px; height: 300px; background: #e2d1f9; top: 40%; right: 20%; animation-delay: -4s; }
+
+@keyframes floatMove {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(40px, 60px) scale(1.1); }
+}
+
+/* Navbar Modern */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 10%;
+    position: relative;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #b19cd9;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #666;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #b19cd9;
+}
+
+/* Main Content */
+.main-container {
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Container Utama Amplop */
+.envelope-wrapper {
+    position: relative;
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+.envelope {
+    position: relative;
+    width: 520px;
+    height: 350px;
+    background: #fdfcfb; /* Warna kertas amplop */
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* Bagian Penutup Amplop */
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #f8e1f4; /* Warna pastel penutup */
+    clip-path: polygon(0 0, 50% 50%, 100% 0); /* Bentuk segitiga */
+    z-index: 3;
+    transition: transform 0.8s ease, z-index 0.3s;
+    transform-origin: top;
+}
+
+/* Bagian Badan Amplop */
+.pocket {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+    z-index: 2;
+    border-radius: 0 0 15px 15px;
+}
+
+/* Kertas/Foto di Dalam */
+.letter {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    transition: transform 1s ease 0.5s; /* Delay biar flap buka dulu */
+    z-index: 1;
+}
+
+/* --- ANIMASI SAAT DI HOVER/DI KLIK --- */
+
+/* Flap membuka ke atas */
+.envelope-wrapper:hover .flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+/* Foto keluar ke atas */
+.envelope-wrapper:hover .letter {
+    transform: translate(-50%, -280px); /* Keluar dari amplop */
+}
+
+/* Styling Foto Polaroid di dalam amplop */
+.img-polaroid {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background-color: white;
+    padding: 10px 10px 40px 10px;
+    border-radius: 2px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transform: rotate(-2deg);
+}
+
+.name-tag {
+    display: block;
+    margin-top: 15px;
+    text-decoration: none;
+    color: #444;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.img-polaroid {
+    width: 480px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background-color: white;
+    padding: 15px;
+    padding-bottom: 50px; /* Space polaroid bawah */
+    border-radius: 4px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    transform: rotate(-3deg);
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.img-polaroid:hover {
+    transform: rotate(0deg) scale(1.05);
+    box-shadow: 0 30px 50px rgba(0,0,0,0.15);
+}
+
+.name-tag {
+    margin-top: -20px; /* Narik teks ke atas sedikit agar menyatu */
+    text-decoration: none;
+    color: #333;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    padding: 15px 40px;
+    width: 480px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.4rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: 0.4s;
+    z-index: 10;
+}
+
+.name-tag:hover {
+    background: #ffc0ea;
+    color: white;
+    transform: translateY(-5px);
+    letter-spacing: 2px;
+}

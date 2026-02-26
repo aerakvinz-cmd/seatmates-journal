@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction | Seatmates Journal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    background: linear-gradient(-45deg, #eb6db2, #FFD1E3, #ffe1f3, #fff6fc);
+    background-size: 400% 400%;
+    animation: gradient 12s ease infinite;
+    font-family:'Poppins',sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+@keyframes gradient{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.card{
+    max-width:800px;
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(10px);
+    border-radius:40px;
+    padding:50px 40px;
+    box-shadow:0 15px 35px rgba(235,109,152,0.2);
+    border:3px solid rgba(255,255,255,0.9);
+}
+
+.title{
+    font-family:'Orbitron',sans-serif;
+    font-size:2.5rem;
+    letter-spacing:5px;
+    color:#EB6D98;
+    text-align:center;
+    margin-bottom:30px;
+    text-shadow:3px 3px 0px #FFD1E3;
+}
+
+.content{
+    line-height:1.9;
+    color:#555;
+    text-align:justify;
+}
+
+.highlight{
+    color:#EB6D98;
+    font-weight:600;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:35px;
+    text-decoration:none;
+    font-family:'Orbitron',sans-serif;
+    color:#EB6D98;
+    background:white;
+    padding:12px 30px;
+    border-radius:40px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#EB6D98;
+    color:white;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <div class="title">INTRODUCTION</div>
+
+    <div class="content">
+        Website ini dibuat sebagai bagian dari tugas 
+        <span class="highlight">ICT</span> kelas <span class="highlight"> XII-1</span> dari 
+        <span class="highlight"> SMA Muhammdiyah Al Kautsar PK Kartasura</span> 
+
+        <br><br>
+        Website <span class="highlight">Seatmates Journal</span> merupakan hasil tugas kami berdua 
+        <span class="highlight"> Inka Ramadhani </span> dan <span class="highlight"> Jihan Nurzahara </span>  
+
+
+        <br><br>
+
+        Proyek ini dibuat dengan sebaik-baiknya. Semoga tugas ini menjadi jalan kami untuk lebih memahami dasar-dasar 
+        pengembangan website, desain tampilan, serta struktur HTML dan CSS. 
+    </div>
+
+    <a href="index.html" class="btn">BACK</a>
+</div>
+
+</body>
+</html>

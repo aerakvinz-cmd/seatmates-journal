@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inka's Pink Journal</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- RESET DASAR --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+body {
+    /* PINK → PINK CERAH → PINK LEBIH CERAH */
+    background: linear-gradient(
+        to top,
+        #ff74e3,
+        #fcd6f0,
+        #fcd6f0
+    );
+    background-size: 100% 400%;
+    
+    /* GERAK NAIK TERUS BERUBAH */
+    animation: pinkFlow 12s ease-in-out infinite;
+
+    font-family: 'Poppins', sans-serif;
+    color: #444;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* GERAK GRADASI KE ATAS + BALIK + SHIFT */
+@keyframes pinkFlow {
+    0% {
+        background-position: 50% 100%;
+    }
+    25% {
+        background-position: 50% 50%;
+    }
+    50% {
+        background-position: 50% 0%;
+    }
+    75% {
+        background-position: 50% 50%;
+    }
+    100% {
+        background-position: 50% 100%;
+    }
+}
+
+        /* --- ANIMASI GLITTER / SPARKLE BARU --- */
+        .glitter-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            
+            /* Membuat titik-titik cahaya halus tanpa gambar (Pure CSS) */
+            background-image: 
+                radial-gradient(3px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(3px 2px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(3px 2px at 50px 160px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(3px 2px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(3px 2px at 130px 80px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(3px 2px at 160px 120px, #ffffff, rgba(0,0,0,0));
+            background-size: 200px 200px;
+            animation: glitterRain 4s linear infinite;
+            opacity: 0.6;
+        }
+        
+        /* Layer kedua glitter yang lebih besar dan lambat */
+        .glitter-overlay-2 {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background-image: 
+                radial-gradient(3px 3px at 50px 100px, rgba(255,255,255,0.8), rgba(0,0,0,0)),
+                radial-gradient(3px 3px at 150px 200px, rgba(255,255,255,0.8), rgba(0,0,0,0)),
+                radial-gradient(3px 3px at 250px 50px, rgba(255,255,255,0.8), rgba(0,0,0,0));
+            background-size: 350px 350px;
+            animation: glitterRain 8s linear infinite reverse;
+            opacity: 0.4;
+        }
+
+        @keyframes glitterRain {
+            from { background-position: 0 0; }
+            to { background-position: 0 350px; }
+        }
+
+        /* --- GRID UTAMA --- */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); 
+            grid-auto-rows: 220px; 
+            gap: 25px;
+            width: 100%;
+            max-width: 1100px;
+            z-index: 1; 
+        }
+
+        /* --- STYLE KARTU UMUM --- */
+        .card {
+            background: rgba(255, 255, 255, 0.85); 
+            backdrop-filter: blur(10px); 
+            border-radius: 40px; 
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            
+            animation: cardEntrance 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        /* Efek Kilau (Shine) pada Kartu */
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.9), transparent);
+            transform: skewX(-25deg);
+            transition: 0.5s;
+            pointer-events: none;
+        }
+
+        .card:hover::after { left: 150%; }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(235, 109, 152, 0.25);
+            z-index: 2;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes cardEntrance { to { opacity: 1; transform: translateY(0); } }
+
+        /* --- 1. HERO CARD --- */
+        .card-hero {
+            grid-column: span 2;
+            grid-row: span 2; 
+            padding: 0;
+            background-color: #000;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.9;
+            animation: breatheImg 20s infinite alternate;
+        }
+        @keyframes breatheImg { from { transform: scale(1); } to { transform: scale(1.1); } }
+
+        .hero-content {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            text-align: right;
+            color: white;
+            z-index: 5;
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            line-height: 1;
+            text-transform: uppercase;
+            text-shadow: 3px 3px 0px #EB6D98;
+            animation: floatText 4s infinite ease-in-out;
+        }
+        @keyframes floatText { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .white-cutout {
+            position: absolute;
+            bottom: -1px;
+            left: -1px;
+            width: 40%;
+            height: 120px;
+            background-color: rgba(255,255,255, 0.9); 
+            backdrop-filter: blur(5px);
+            border-top-right-radius: 40px;
+            z-index: 2;
+        }
+
+        /* --- 2. KARTU MENU --- */
+        .card-menu {
+            grid-column: span 1;
+            grid-row: span 2; 
+            justify-content: space-between;
+            border: 3px solid rgba(255,255,255,0.8); 
+        }
+
+        .menu-header {
+            font-family: 'Orbitron', sans-serif;
+            color: #EB6D98;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .menu-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .menu-item {
+            font-weight: 700;
+            color: #888;
+            border-bottom: 2px solid #FFD1E3;
+            padding-bottom: 10px;
+            transition: 0.3s;
+            cursor: pointer;
+            opacity: 0;
+            animation: slideInLeft 0.5s forwards;
+        }
+        .menu-item:hover { color: #EB6D98; padding-left: 10px; }
+        .menu-item:nth-child(1) { animation-delay: 0.8s; }
+        .menu-item:nth-child(2) { animation-delay: 1.0s; }
+        .menu-item:nth-child(3) { animation-delay: 1.2s; }
+        .menu-item:nth-child(4) { animation-delay: 1.4s; }
+        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+
+        .btn-pink {
+            background-color: #EB6D98;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-radius: 20px;
+            font-family: 'Orbitron', sans-serif;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-pink:hover { background-color: #ff8fb3; letter-spacing: 2px; }
+
+        /* --- 3. KARTU STATUS (MOOD) --- */
+        .card-status {
+            grid-column: span 1;
+            background-color: transparent; 
+            box-shadow: none; 
+            border: none;
+            padding: 0;
+            z-index: 10; 
+            margin-top: -110px; 
+            margin-left: 20px;
+            position: relative;
+            backdrop-filter: none;
+        }
+
+        .status-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 20px; 
+            border: 2px solid #FFD1E3; 
+            box-shadow: 0 10px 30px rgba(235, 109, 152, 0.2); 
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .status-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed #FFD1E3;
+            padding-bottom: 8px;
+            margin-bottom: 5px;
+        }
+
+        .status-title {
+            font-family: 'Orbitron', sans-serif;
+            color: #EB6D98;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .floating-icon { font-size: 1.2rem; animation: floatIcon 3s infinite ease-in-out; }
+        @keyframes floatIcon { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+        .status-text { font-size: 0.85rem; line-height: 1.4; color: #666; font-weight: 500; }
+
+        .mood-meter {
+            width: 100%; height: 6px; background-color: #FFE5F0; border-radius: 10px; margin-top: 5px; overflow: hidden;
+        }
+        .mood-fill {
+            width: 0%; height: 100%; background: linear-gradient(90deg, #EB6D98, #ffc3a0); 
+            border-radius: 10px; animation: loadMood 2s ease-out forwards; animation-delay: 1.5s;
+        }
+        @keyframes loadMood { to { width: 90%; } }
+
+        .canva-decor { display: flex; justify-content: center; gap: 15px; margin-top: 5px; padding-top: 10px; border-top: 1px dotted #FFD1E3; }
+        .decor-item { font-size: 1.2rem; cursor: default; }
+        .star { color: #FFD700; animation: twinkleEmoji 2s infinite; }
+        .heart { color: #ff6b81; animation: heartbeat 1.5s infinite; }
+        .sparkle-icon { color: #7bed9f; animation: spin 4s infinite linear; }
+        .flower { color: #70a1ff; animation: floatIcon 3s infinite reverse; }
+        
+        @keyframes twinkleEmoji { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+        @keyframes heartbeat { 0% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1); } }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        /* --- 4. KARTU PLAYLIST --- */
+        .card-playlist {
+            grid-column: span 1;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255, 240, 246, 0.9), rgba(255, 227, 227, 0.9));
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .vinyl-record {
+            width: 80px; height: 80px; border-radius: 50%; background: black; border: 2px solid #EB6D98;
+            position: relative; animation: spin 5s infinite linear; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .vinyl-record::after {
+            content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 25px; height: 25px; background: #ff9a9e; border-radius: 50%; border: 2px solid white;
+        }
+
+        .playlist-info h4 { font-family: 'Orbitron', sans-serif; color: #ba348d; font-size: 0.9rem; margin-bottom: 5px; }
+        .playlist-info p { font-size: 0.8rem; color: #666; }
+
+        .music-bars { display: flex; gap: 3px; margin-top: 5px; }
+        .bar { width: 4px; background: #EB6D98; border-radius: 2px; animation: equalizer 1s infinite; }
+        .bar:nth-child(1) { height: 15px; animation-delay: 0.1s; }
+        .bar:nth-child(2) { height: 25px; animation-delay: 0.2s; }
+        .bar:nth-child(3) { height: 20px; animation-delay: 0.3s; }
+        .bar:nth-child(4) { height: 10px; animation-delay: 0.4s; }
+        @keyframes equalizer { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.5); } }
+
+        /* --- 5. KARTU NOTES (SESUAI REQUEST TERAKHIR) --- */
+        .card-note {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            border-radius: 40px; 
+            border: 2px solid #ffe3e3; 
+        }
+
+        .note-header {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .note-title {
+            font-family: 'Orbitron', sans-serif;
+            color: #EB6D98;
+            font-size: 1.2rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .note-content {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.8;
+            padding: 0 10px;
+        }
+
+        .note-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .note-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+        }
+
+        .note-list li::before {
+            content: "•";
+            color: #EB6D98;
+            font-weight: bold;
+            font-size: 1.2rem;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+
+        /* RESPONSIVE HP */
+        @media (max-width: 900px) {
+            .bento-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+            .card-hero { grid-column: span 1; height: 300px; }
+            .white-cutout { display: none; } 
+            .card-status { margin-top: 0; margin-left: 0; }
+            .card-menu { grid-row: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glitter-overlay"></div>
+    <div class="glitter-overlay-2"></div>
+
+    <div class="bento-grid">
+
+        <div class="card card-hero">
+            <img src="maininka.jpg" alt="Inka Ramadhani" class="hero-img">
+            <div class="white-cutout"></div>
+            <div class="hero-content">
+                <div class="hero-subtitle">Inka's page</div>
+                <div class="hero-title">DAILY<br>RECORD</div>
+            </div>
+        </div>
+
+        <div class="card card-menu">
+            <div>
+                <h2 class="menu-header">RECENT<br>ACTIVITY</h2>
+                <ul class="menu-list">
+                    <li class="menu-item">01. baking bread with Jihan</li>
+                    <li class="menu-item">02. practicing senam indonesia sehat</li>
+                    <li class="menu-item">03. working on a short story</li>
+                    <li class="menu-item">04. updating this space</li>
+                </ul>
+            </div>
+            <a href="gallery.html" class="btn-pink">VIEW GALLERY</a>
+        </div>
+
+        <div class="card card-status">
+            <div class="status-box">
+                <div class="status-header">
+                    <span class="status-title">CURRENT MOOD</span>
+                    <span class="floating-icon">🎧</span>
+                </div>
+                
+                <p class="status-text">
+                    I've been feeling quietly happy these days. 
+                </p>
+                
+                <div class="mood-meter">
+                    <div class="mood-fill"></div>
+                </div>
+
+                <div class="canva-decor">
+                    <span class="decor-item star">🧩</span>
+                    <span class="decor-item heart">📌</span>
+                    <span class="decor-item sparkle-icon">✨</span>
+                    <span class="decor-item flower">🦋</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-playlist">
+            <div class="vinyl-record"></div>
+            <div class="playlist-info">
+                <h4>NOW PLAYING</h4>
+                <p> Gee - Girls' Generation</p>
+                <div class="music-bars">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-note">
+            <div class="note-header">
+                <span class="note-title">to-do list</span>
+            </div>
+            <div class="note-content">
+                <ul class="note-list">
+                    <li>mengerjakan seribu soal ppu</li>
+                    <li>meminum air dua liter</li>
+                    <li>membaca berita terbaru</li>
+                    <li>bangun tidur jam 5 pagi</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

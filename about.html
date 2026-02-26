@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disclaimer | Seatmates Journal</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(-45deg, #eb6db2, #FFD1E3, #ffe1f3, #fff6fc);
+            background-size: 400% 400%;
+            animation: gradientSunakku 12s ease infinite;
+
+            font-family: 'Poppins', sans-serif;
+            color: #444;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        @keyframes gradientSunakku {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            border-radius: 40px;
+            padding: 50px 40px;
+            box-shadow: 0 15px 35px rgba(235, 109, 152, 0.15);
+        }
+
+        .title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #EB6D98;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 0px #FFD1E3;
+        }
+
+        .content {
+            font-size: 1rem;
+            line-height: 1.9;
+            color: #555;
+            text-align: justify;
+        }
+
+        .highlight {
+            font-weight: 600;
+            color: #EB6D98;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 35px;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            color: #EB6D98;
+            background: white;
+            padding: 12px 30px;
+            border-radius: 40px;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .back-btn:hover {
+            background: #EB6D98;
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(235, 109, 152, 0.4);
+        }
+
+        .footer-note {
+            margin-top: 25px;
+            font-size: 0.8rem;
+            text-align: center;
+            color: #888;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 35px 25px;
+            }
+            .title {
+                font-size: 1.8rem;
+                letter-spacing: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="card">
+            <h1 class="title">Disclaimer</h1>
+
+            <div class="content">
+                Website ini dibuat sebagai bagian dari <span class="highlight">tugas proyek pembelajaran ICT </span> di sekolah.
+
+                <br><br>
+
+                Seluruh konten yang terdapat di dalam website ini dibuat untuk tujuan edukasi dan pengembangan keterampilan dalam bidang desain serta pemrograman web. 
+                Tidak ada unsur komersial di dalamnya.
+
+                <br><br>
+
+                Jika terdapat kesamaan nama, kutipan, atau elemen lainnya, hal tersebut tidak disengaja dan semata-mata digunakan sebagai bagian dari eksplorasi kreatif dalam tugas ini.
+
+                <br><br>
+
+                Terima kasih telah mengunjungi website ini dan mendukung proses belajar kami.
+            </div>
+
+            <a href="seatmates.html" class="back-btn">BACK TO HOME</a>
+
+            <div class="footer-note">
+                © 2026 SEATMATES JOURNAL
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

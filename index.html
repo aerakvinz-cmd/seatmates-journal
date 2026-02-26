@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seatmates Journal</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- RESET DASAR --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* BACKGROUND "AGAK SUNAKKU" */
+            /* Gradasi bergerak tapi warnanya Pink, Soft Pink, Putih, dan Ungu Tipis */
+            background: linear-gradient(-45deg, #eb6db2, #FFD1E3, #ffe1f3, #fff6fc);
+            background-size: 400% 400%;
+            animation: gradientSunakku 12s ease infinite;
+            
+            font-family: 'Poppins', sans-serif;
+            color: #444;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Animasi Background Bergerak Lembut */
+        @keyframes gradientSunakku {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- LAYOUT UTAMA (BENTO GRID) --- */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* 2 Kolom */
+            gap: 25px;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        /* --- STYLE KARTU DASAR --- */
+        .card {
+            /* Putih tapi agak tembus pandang dikit (Glassy) */
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px); /* Efek blur di belakang kartu */
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            
+            border-radius: 40px; /* Lengkungan besar khas Sunakku */
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(235, 109, 152, 0.1); /* Bayangan pink tipis */
+            transition: 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px); /* Naik pas di hover */
+            box-shadow: 0 15px 35px rgba(235, 109, 152, 0.2);
+        }
+
+        /* --- 1. HEADER (JUDUL SUNAKKU BANGET) --- */
+        .header-card {
+            grid-column: span 2; /* Lebar penuh */
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+            
+            /* Border tebal putih biar tegas */
+            border: 5px solid white;
+            background: rgba(255,255,255,0.6);
+        }
+
+        .title-main {
+            font-family: 'Orbitron', sans-serif; /* FONT WAJIB SUNAKKU */
+            font-size: 4.5rem; /* Besar banget */
+            font-weight: 900;
+            
+            /* Warna Pink Solid */
+            color: #EB6D98;
+            
+            letter-spacing: 8px; /* Hurufnya renggang-renggang */
+            line-height: 1;
+            text-transform: uppercase;
+            
+            /* Efek bayangan teks tumpuk */
+            text-shadow: 4px 4px 0px #FFD1E3;
+        }
+
+        .subtitle-main {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            color: #888;
+            letter-spacing: 3px;
+            margin-top: 15px;
+            font-weight: 300;
+            text-transform: uppercase;
+        }
+
+        /* --- 2. MENU NAVIGASI (AGAK SUNAKKU) --- */
+        .nav-card {
+            grid-column: span 2;
+            flex-direction: row;
+            justify-content: center;
+            gap: 20px;
+            background: #FFE5F0; /* Pink sangat muda */
+            border: none;
+        }
+
+        .nav-btn {
+            text-decoration: none;
+            
+            /* Font Orbitron biar senada sama Judul */
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            
+            color: #EB6D98;
+            background: white;
+            padding: 15px 35px;
+            border-radius: 50px; /* Bentuk Pill/Kapsul */
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .nav-btn:hover {
+            background: #EB6D98; /* Berubah Pink pas hover */
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(235, 109, 152, 0.4);
+        }
+
+        /* --- 3. KARTU PROFIL (FOTO) --- */
+        .profile-card {
+            height: 500px; /* Tinggi kartu */
+            padding: 15px; /* Frame putih di sekeliling foto */
+        }
+
+        .img-wrapper {
+            width: 100%;
+            height: 100%;
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Efek Zoom pas Mouse Nempel */
+        .profile-card:hover .profile-img {
+            transform: scale(1.1);
+        }
+
+        /* Info Nama di Bawah */
+        .profile-overlay {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .profile-name {
+            font-family: 'Orbitron', sans-serif; /* Nama pakai font tech */
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #EB6D98;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .profile-quote {
+            font-size: 0.8rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Tombol panah kecil */
+        .btn-arrow {
+            display: inline-block;
+            margin-top: 8px;
+            text-decoration: none;
+            color: white;
+            background: #EB6D98;
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            border-radius: 50%;
+            font-size: 0.9rem;
+        }
+
+        /* --- 4. FOOTER --- */
+        .footer-card {
+            grid-column: span 2;
+            text-align: center;
+            background: transparent;
+            border: 2px dashed rgba(255,255,255,0.7);
+            box-shadow: none;
+            color: #fff;
+            padding: 20px;
+        }
+        
+        .footer-text {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+            font-size: 1rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* RESPONSIVE HP */
+        @media (max-width: 768px) {
+            .main-grid { grid-template-columns: 1fr; }
+            .header-card, .nav-card, .footer-card { grid-column: span 1; }
+            .nav-card { flex-direction: column; } /* Menu jadi tumpuk di HP */
+            .title-main { font-size: 2.8rem; letter-spacing: 4px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-grid">
+
+        <div class="card header-card">
+            <h1 class="title-main">SEATMATES</h1>
+            <p class="subtitle-main">our daily journal</p>
+        </div>
+
+        <div class="card nav-card">
+            <a href="about.html" class="nav-btn">HEY.</a>
+            <a href="intro.html" class="nav-btn">WE'RE HERE.</a>
+            <a href="daydream.html" class="nav-btn">DAYDREAM</a>
+        </div>
+
+        <div class="card profile-card">
+            <div class="img-wrapper">
+                <img src="jihan.jpg" alt="Jihan" class="profile-img">
+                
+                <div class="profile-overlay">
+                    <a href="about.jihan.html" class="profile-name">JIHAN</a>
+                    <span class="profile-quote">"Love yourself."</span>
+                    <br>
+                    <a href="about.jihan.html" class="btn-arrow">➜</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card profile-card">
+            <div class="img-wrapper">
+                <img src="inka.jpg" alt="Inka" class="profile-img">
+                
+                <div class="profile-overlay">
+                    <a href="about.inka.html" class="profile-name">INKA</a>
+                    <span class="profile-quote">"Be someone who still tries."</span>
+                    <br>
+                    <a href="about.inka.html" class="btn-arrow">➜</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card footer-card">
+            <div class="footer-text">© 2026 SEATMATES JOURNAL</div>
+        </div>
+
+    </div>
+</body>
+</html>

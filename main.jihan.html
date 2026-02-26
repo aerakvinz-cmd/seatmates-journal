@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profil</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ================= ANIMATED MESH BACKGROUND ================= */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+    background-color: #fdf2f8;
+    background-image: 
+        radial-gradient(at 0% 0%, #ffe4ef 0px, transparent 50%),
+        radial-gradient(at 100% 0%, #e0f2fe 0px, transparent 50%),
+        radial-gradient(at 100% 100%, #fef3c7 0px, transparent 50%),
+        radial-gradient(at 0% 100%, #f3e8ff 0px, transparent 50%),
+        radial-gradient(at 50% 50%, #d1fae5 0px, transparent 50%);
+    background-size: 200% 200%;
+    animation: meshGradient 15s ease infinite;
+    overflow: hidden;
+}
+
+@keyframes meshGradient {
+    0% { background-position: 0% 0%; }
+    25% { background-position: 100% 0%; }
+    50% { background-position: 100% 100%; }
+    75% { background-position: 0% 100%; }
+    100% { background-position: 0% 0%; }
+}
+
+/* ================= FLOATING PARTICLES ================= */
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    z-index: 0;
+    opacity: 0.6;
+    animation: floatMove 25s infinite linear;
+}
+
+.orb.one { width: 300px; height: 300px; background: #ffd6e0; top: -10%; left: -5%; }
+.orb.two { width: 400px; height: 400px; background: #e7d6ff; bottom: -10%; right: -5%; animation-direction: reverse; animation-duration: 30s; }
+.orb.three { width: 250px; height: 250px; background: #d6faff; top: 40%; left: 60%; animation-duration: 20s; }
+
+@keyframes floatMove {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(100px, 50px) rotate(120deg); }
+    66% { transform: translate(-50px, 150px) rotate(240deg); }
+    100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+/* ================= CONTAINER ================= */
+.movie-journal-container {
+    width: 90%;
+    max-width: 900px;
+    height: 85vh;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 35px;
+    box-shadow: 0 40px 80px rgba(216, 140, 174, 0.2);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 10;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* ================= HEADER ================= */
+.browser-header {
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+}
+
+.browser-header .title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 20px;
+    color: #7b4a68;
+    margin-right: auto;
+}
+
+.browser-header .controls span { margin-left: 10px; opacity: 0.4; font-size: 14px; }
+
+/* ================= CONTENT ================= */
+.journal-content {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1.6fr; /* Sedikit dilebarkan kanannya */
+    gap: 25px;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.journal-content::-webkit-scrollbar { width: 6px; }
+.journal-content::-webkit-scrollbar-thumb { background: rgba(178, 107, 138, 0.2); border-radius: 10px; }
+
+/* ================= BOX STYLE ================= */
+.box {
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 24px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.box:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.box-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #b26b8a;
+    margin-bottom: 15px;
+}
+
+/* ================= PROFILE CARD (KIRI) ================= */
+.profile-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.avatar-container {
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    padding: 6px;
+    background: white;
+    box-shadow: 0 15px 30px rgba(216, 140, 174, 0.25);
+    margin-bottom: 20px;
+    animation: floatSoft 4s infinite ease-in-out;
+}
+
+.avatar-container img {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+@keyframes floatSoft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.profile-name { font-family: 'Libre Baskerville', serif; font-size: 22px; color: #5d4656; margin-bottom: 5px; }
+.rating-stars { color: #ffb1d1; font-size: 18px; margin-bottom: 20px; text-shadow: 0 2px 5px rgba(255, 177, 209, 0.5); }
+.info-row { width: 100%; display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(178, 107, 138, 0.1); font-size: 13px; color: #6d5465;}
+.info-label { font-weight: 600; color: #b26b8a; }
+
+/* ================= RIGHT PANEL ================= */
+.right-panel { display: flex; flex-direction: column; gap: 20px; }
+
+/* Grid untuk baris atas (Currently & Flip Card) */
+.top-row-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* --- 1. CURRENTLY DASHBOARD --- */
+.currently-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.current-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.current-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: #6d5465;
+    line-height: 1.4;
+}
+
+.item-icon {
+    font-size: 16px;
+    background: rgba(255, 177, 209, 0.2);
+    width: 35px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.item-text strong {
+    color: #b26b8a;
+    font-weight: 600;
+}
+
+/* --- 2. FLIP CARD --- */
+.flip-card-container {
+    background-color: transparent;
+    perspective: 1000px;
+    min-height: 200px; /* Menyesuaikan tinggi dashboard */
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+}
+
+.flip-card-container:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden; /* Safari */
+    backface-visibility: hidden;
+    border-radius: 24px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.flip-card-front {
+    background: rgba(255, 255, 255, 0.7);
+    color: #6d5465;
+}
+
+.flip-card-back {
+    background: linear-gradient(135deg, #ffd6e0, #e7d6ff);
+    color: #5d4656;
+    transform: rotateY(180deg);
+}
+
+.flip-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+    animation: floatSoft 3s infinite ease-in-out;
+}
+
+.flip-icon1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.flip-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 16px;
+    color: #b26b8a;
+    margin-bottom: 5px;
+}
+
+.flip-text {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* --- 3. QUOTE BOX --- */
+.quote-box {
+    background: linear-gradient(135deg, rgba(255, 235, 240, 0.7), rgba(243, 232, 255, 0.7));
+    font-style: italic;
+    border-left: 4px solid #ffb1d1;
+}
+
+.text-content {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #6d5465;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .journal-content { grid-template-columns: 1fr; }
+    .top-row-grid { grid-template-columns: 1fr; }
+    .movie-journal-container { height: auto; margin: 20px 0; }
+    body { overflow-y: auto; padding: 20px 0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="orb one"></div>
+<div class="orb two"></div>
+<div class="orb three"></div>
+
+<div class="movie-journal-container">
+
+    <div class="browser-header">
+        <div class="title">Jihan's File</div>
+        <div class="controls"><span>—</span><span>□</span><span>×</span></div>
+    </div>
+
+    <div class="journal-content">
+
+        <div class="left-panel">
+            <div class="box profile-card">
+                <div class="avatar-container">
+                    <img src="mainjihan.jpg" alt="jihan">
+                </div>
+                
+                <h2 class="profile-name">Jihan Nurzahara</h2>
+                <div class="rating-stars">❤︎ ❤︎ ❤︎ ❤︎ ❤︎</div>
+
+                <div class="info-row">
+                    <span class="info-label">Age</span>
+                    <span>16 years old</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Colour</span>
+                    <span>pink and choco</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Hobby</span>
+                    <span>badminton</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Like</span>
+                    <span>eat & sleep</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            
+            <div class="top-row-grid">
+                
+                <div class="box currently-box">
+                    <div class="box-title">Currently...</div>
+                    <div class="current-list">
+                        <div class="current-item">
+                            <div class="item-icon">🎧</div>
+                            <div class="item-text"><strong>Listening:</strong> Music&Podcast</div>
+                        </div>
+                        <div class="current-item">
+                            <div class="item-icon">📚</div>
+                            <div class="item-text"><strong>Focusing:</strong> UTBK 2026 Prep</div>
+                        </div>
+                        <div class="current-item">
+                            <div class="item-icon">💻</div>
+                            <div class="item-text"><strong>Learning:</strong>Spanish languange</div>
+                        </div>
+                        <div class="current-item">
+                            <div class="item-icon">🧩</div>
+                            <div class="item-text"><strong>Playing:</strong>Block Blast</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card-container">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="flip-icon">🌟</div>
+                            <div class="flip-title">Secret Goal</div>
+                            <div class="flip-text">Hover me to reveal!</div>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="flip-icon1">🐚</div>
+                            <div class="flip-title">Study Abroad</div>
+                            <div class="flip-text">Working hard to get into my dream!</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="box quote-box">
+                <div class="text-content">
+                    "Be kind,be honest,be loving, be true, and all of these things will come back to you" 
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

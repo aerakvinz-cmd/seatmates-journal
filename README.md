@@ -1,0 +1,2 @@
+# seatmates-journal
+project school
